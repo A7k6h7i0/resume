@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RScard — Material Design Resume & CV Theme
+
+A modern replica of the **RScard** ThemeForest resume/CV vCard theme, rebuilt with a modern stack:
+
+- **Next.js 16** (App Router)
+- **React 19** + **TypeScript**
+- **Tailwind CSS 4**
+- **Framer Motion** (animations & transitions)
+
+## Features
+
+- Fixed sidebar navigation with active section tracking
+- Material Design UI (cyan primary, card shadows, clean typography)
+- **About** — profile hover image swap, info grid, download CV
+- **Skills** — animated progress bars
+- **Interests** — icon grid
+- **Services** — hover-animated service cards
+- **Experience & Education** — vertical timelines
+- **Portfolio** — category filter + lightbox popup
+- **References** — auto-rotating testimonial slider
+- **Statistics** — animated counters
+- **Blog** — post cards with images
+- **Clients** — logo grid
+- **Pricing** — three-tier pricing cards
+- **Calendar** — availability calendar with busy days
+- **Contact** — validated form + OpenStreetMap embed
+- Fully **responsive** (mobile drawer nav + desktop sidebar)
+- Working images via **Unsplash** (no broken demo links)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Customize Content
 
-To learn more about Next.js, take a look at the following resources:
+Edit `src/data/content.ts` to update profile info, sections, portfolio items, blog posts, pricing, and more.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/              # Next.js pages & global styles
+├── components/
+│   ├── layout/       # Sidebar, mobile header
+│   ├── sections/     # All resume sections
+│   └── ui/           # Reusable UI (progress bars, lightbox, etc.)
+├── data/             # Content configuration
+├── hooks/            # Active section scroll spy
+└── lib/              # Utilities
+```
 
-## Deploy on Vercel
+## Note on Windows Paths
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If your project folder contains `&` in the path (e.g. `Resume & CV Themes`), npm scripts use `node ./node_modules/next/dist/bin/next` directly to avoid shell parsing issues.
